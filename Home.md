@@ -22,9 +22,9 @@ It is important to monitor the Kafka status.
 * [Burrow](https://github.com/linkedin/Burrow) written in Go, hard to use the function already implemented in Kafka, like the JMX info.
 
 ## Issue?
-Timestamp
-How many consumer, offset
-Multiple data center support
-Bench Mark
+* Timestamp. Because it needs some time to update the offset, may be the offsets and lags not the latest. More, offsets will not be updated during the network failure or else, so the lag with such timestamp will be wrong. The other similar projects have the same problem.
+* How many consumer we need? When the data center is large, may the consumer speed of internal topic is not fast enough, but how many is enough? Need a benchmark code to do this.
+* Multiple data center support.
 
 ## Road map?
+This is the 1.0 release of the code. The next release I will fix all the Issues. 2.0 release will show up in 2 months.

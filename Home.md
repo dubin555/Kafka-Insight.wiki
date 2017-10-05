@@ -12,6 +12,9 @@ It is important to monitor the Kafka status.
 ## Design
 * It is easy. 
 * Some threads to get the info from Kafka topic offset, some to get the info from Kafka consumer message. Set a timer to get all the lag of all consumers.
+* A timer task to get JMX metric from Kafka.
+* Need to store the status in Database or do checkpoint? No, the aim of the code is to monitor, all info is time related. When the code is Down(like OOM or Power down), recovering code with the old status does not make any sense.
+* InfluxDB will be a bottle neck? No, usually the topic and partition are not that large, so the single influxDB will be enough.
 
 
 ## Other project?
